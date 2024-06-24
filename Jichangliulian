@@ -30,7 +30,7 @@ Sub_info = script-name=Sub_info2,update-interval=3600
 
 #示例 Sub_info = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js,script-update-interval=0,argument=url=encode后的机场节点链接&reset_day=1&title=你机场名字&icon=externaldrive.fill.badge.icloud=#007aff
 
-Sub_info1 = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js,script-update-interval=0,argument=url=https%3A%2F%2F911tg3rs.com%2Fapi%2Fv1%2Fclient%2Fsubscribe%3Ftoken%3D5cb3d385578ddd20289a390821a69d94&reset_day=24&title= 𝙈𝙚𝙨𝙡&icon=externaldrive.fill.badge.icloud=#007aff
+Sub_info1 = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js,script-update-interval=0,argument=url=https%3A%2F%2F911tg3rs.com%2Fapi%2Fv1%2Fclient%2Fsubscribe%3Ftoken%3Db0a938f2c834835411a11768a025365f&reset_day=24&title= 𝙈𝙚𝙨𝙡&icon=externaldrive.fill.badge.icloud=#007aff
 
 Sub_info2 = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js,script-update-interval=0,argument=url=https%3A%2F%2Fapi.acaisbest.shop%2Fapi%2Fv1%2Fclient%2Fsubscribe%3Ftoken%3De8977ab678399866e7af045c51034ccb&reset_day=15&title=𝘼𝙘𝙖𝙙𝙚𝙢𝙮&icon=externaldrive.fill.badge.icloud=#007aff
 
