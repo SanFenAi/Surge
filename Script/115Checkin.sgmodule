@@ -1,0 +1,9 @@
+#!name=115 每日签到
+#!desc=首次在 115 生活 App 打开签到页绑定本机，之后每天 08:15 签到。
+
+[Script]
+115 获取签到凭证 = type=http-request,pattern=^https:\/\/proapi\.115\.com\/[A-Za-z0-9_-]+\/2\.0\/user\/points_sign(?:\?|$),requires-body=0,script-path=https://raw.githubusercontent.com/SanFenAi/Surge/Surge/Script/115_surge_checkin.js
+115 每日自动签到 = type=cron,cronexp="15 8 * * *",script-path=https://raw.githubusercontent.com/SanFenAi/Surge/Surge/Script/115_surge_checkin.js,timeout=20
+
+[MITM]
+hostname = %APPEND% proapi.115.com
