@@ -345,4 +345,3 @@ function add32(a, b) {
 function toHex32(value) {
   return (value >>> 0).toString(16).padStart(8, "0");
 }
-
