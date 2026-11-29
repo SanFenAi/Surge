@@ -1,13 +1,13 @@
 #!name=阿里云盘签到与领奖
-#!desc=每天签到并领取当日签到奖励。需要客户端验证时，点通知打开阿里云盘。
+#!desc=首次运行扫码绑定，之后每天签到并领取当日签到奖励。需要客户端验证时，点通知打开阿里云盘。
 #!category=⚙️ ▸ Function
 #!system=ios
 #!arguments=refresh_token,cron:0 9 * * *
-#!arguments-desc=refresh_token 填本人阿里云盘网页版的刷新令牌。首次运行并成功登录后可以留空，后续使用 Surge 保存的令牌。换号时填入新令牌。填入 clear 并运行一次可清除本机记录。\ncron 默认每天 09:00，按设备本地时间执行。
+#!arguments-desc=refresh_token 可留空，首次运行生成登录二维码。也可以填本人阿里云盘网页版的刷新令牌。首次运行并成功登录后可以留空，后续使用 Surge 保存的令牌。换号时填入新令牌。填入 clear 并运行一次可清除本机记录。\ncron 默认每天 09:00，按设备本地时间执行。
 
-# 首次使用：在 Surge 的模块参数里填入 refresh_token，然后在「脚本」中长按「阿里云盘签到」运行。
+# 首次使用：开启通知，在「脚本」中长按「阿里云盘签到」运行。扫码确认后再运行一次。
 # 可在电脑浏览器登录 www.alipan.com/drive，从开发者工具的「应用 → 本地存储 → token」查看自己的 refresh_token。
 # 凭据只在设备上填写。脚本使用 HTTPS 直接访问阿里云盘，无需配置 MitM。
 
 [Script]
-阿里云盘签到 = type=cron,cronexp="{{{cron}}}",wake-system=true,timeout=65,script-path=https://raw.githubusercontent.com/SanFenAi/Surge/Surge/Script/alipan-checkin.js,argument="{{{refresh_token}}}"
+阿里云盘签到 = type=cron,engine=webview,cronexp="{{{cron}}}",wake-system=true,timeout=65,script-path=https://raw.githubusercontent.com/SanFenAi/Surge/Surge/Script/alipan-checkin.js,argument="{{{refresh_token}}}"
