@@ -1,8 +1,41 @@
-// Bahamut daily tasks for Surge. Supply your own Cookie in the module settings.
+// A manual binding window accepts one authenticated response from the official sign-in endpoint.
+const accountKey = "SanFenAi.Bahamut.cookie";
+const bindKey = "SanFenAi.Bahamut.bindUntil";
+const explicit = typeof $argument === "string" ? $argument.trim() : "";
+function receiveSession() {
+  try {
+    if (!(Number($persistentStore.read(bindKey)) > Date.now())) return;
+    if (!/^https:\/\/api\.gamer\.com\.tw\/user\/v1\/signin\.php(?:\?[^#]*)?$/.test($request.url) ||
+        $request.method !== "POST" || Number($response.status) !== 200) return;
+    let result;
+    try { result = JSON.parse($response.body); } catch (_) { return; }
+    if (!result) return;
+    const accepted = result.data && (Number(result.data.days) > 0 || [true,1,"1"].includes(result.data.signin));
+    const duplicate = /已[經经]?[簽签]到/.test(String(result.error && result.error.message || ""));
+    if (!accepted && !duplicate) return;
+    const headers = $request.headers || {};
+    const key = Object.keys(headers).find(k => k.toLowerCase() === "cookie");
+    const raw = headers[key];
+    if (typeof raw !== "string" || /[\r\n]/.test(raw)) return;
+    const parts = raw.split(";").map(x => x.trim()).filter(x => /^(?:BAHA[A-Za-z0-9_]*|ckBahamutCsrfToken)=.+$/.test(x));
+    if (!parts.some(x => x.startsWith("BAHA")) || !parts.some(x => x.startsWith("ckBahamutCsrfToken="))) return;
+    if (!$persistentStore.write(parts.join("; "), accountKey)) return;
+    $persistentStore.write(null, bindKey);
+    $notification.post("巴哈姆特每日签到", "Cookie 已保存到本机", "现在可以运行签到任务。");
+  } finally { $done({}); }
+}
+function armBinding() {
+  if (!$persistentStore.write(String(Date.now() + 180000), bindKey)) {
+    $notification.post("巴哈姆特每日签到", "无法开始绑定", "请检查 Surge 本机存储。");
+  } else {
+    $notification.post("巴哈姆特每日签到", "请在 3 分钟内打开巴哈姆特首页", "登录后刷新首页，或点每日签到。", {url:"https://www.gamer.com.tw/"});
+  }
+  $done();
+}
 const api = "https://api.gamer.com.tw";
 const anime = "https://ani.gamer.com.tw";
 const guild = "https://guild.gamer.com.tw";
-const cookie = (typeof $argument === "string" ? $argument : "").trim();
+const cookie = explicit || $persistentStore.read(accountKey) || "";
 const csrf = /(?:^|;\s*)ckBahamutCsrfToken=([^;\s]+)/.exec(cookie);
 const alreadySigned = /已[經经]?[簽签]到|重[複复][簽签]到/;
 
@@ -114,11 +147,13 @@ async function report(label, task) {
 async function run() {
   try {
     if (!cookie || /[\r\n]/.test(cookie)) {
-      $notification.post("巴哈姆特每日签到", "请配置登录信息", "请在模块参数中填写自己账号的 Cookie。");
+      $notification.post("巴哈姆特每日签到", "请配置登录信息", "请手动运行「绑定巴哈姆特 Cookie」，或在模块参数中填写 Cookie。");
       return;
     }
     const lines = await Promise.all([report("主站", homeTask), report("公会", guildTask), report("动画疯", quizTask)]);
     $notification.post("巴哈姆特每日签到", "", lines.join("\n"));
   } finally { $done(); }
 }
-run();
+if (typeof $request !== "undefined") receiveSession();
+else if (explicit === "bind") armBinding();
+else run();
