@@ -1,0 +1,8 @@
+#!name=巴哈姆特每日签到
+#!desc=每天 08:00 执行巴哈姆特主站签到，显示连续签到天数。
+#!system=ios
+#!arguments=cookie,cron:0 8 * * *
+#!arguments-desc=cookie 填本人在巴哈姆特官网签到时，signin.php 请求中的完整 Cookie 值，需包含 ckBahamutCsrfToken。只在本机填写。cron 按设备时间执行。
+
+[Script]
+巴哈姆特每日签到 = type=cron,cronexp="{{{cron}}}",wake-system=true,timeout=20,script-path=https://raw.githubusercontent.com/SanFenAi/Surge/Surge/Script/bahamut-checkin.js,argument="{{{cookie}}}"
